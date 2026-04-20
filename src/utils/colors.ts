@@ -7,6 +7,7 @@ export const colors = {
   error: chalk.hex("#ef4444"),
   warning: chalk.hex("#f59e0b"),
   muted: chalk.hex("#6b7280"),
+  accent: chalk.hex("#22d3ee"),
   toolName: chalk.hex("#f59e0b").bold,
   fileName: chalk.hex("#60a5fa"),
   lineNumber: chalk.hex("#6b7280"),
