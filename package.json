@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/Atharvapatil2005/cli-assist",
   "keywords": ["ai", "coding", "assistant", "cli", "terminal", "openrouter", "llm"],
-  "author": "Atharva Patil <atharva@example.com>",
+  "author": "Atharva Patil <atharvaspatil2005@gmail.com>",
   "license": "MIT",
   "dependencies": {
     "chalk": "^5.3.0",
