@@ -1,6 +1,6 @@
 {
-  "name": "@Atharvapatil2005/cli-assist",
-  "version": "1.0.0",
+  "name": "@atharvapatil2005/cli-assist",
+  "version": "1.0.3",
   "description": "AI coding assistant in your terminal",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
