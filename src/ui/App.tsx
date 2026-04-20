@@ -3,19 +3,9 @@ import { Box, Text } from "ink";
 import { REPL } from "./REPL.js";
 import { colors } from "../utils/colors.js";
 
-const BANNER = `
-   ___ _    _____   ___ ___ ____      __  _  __
-  / __) |  |_ _\\ \\  / __|_ _| __|    /  \\| |/ /
- | (__| |__ |_| \\ \\| (__ | || _|     | () | ' <
-  \\___|___|___/  \\_\\___|___|___|____|\\__/|_|\\_\\
-                                    |____|
-`;
+const BANNER = "CLI-Assist";
 
-const KEYBOARD_SHORTCUTS = `
-  Keyboard Shortcuts:
-  ↑↓         Navigate history
-  Ctrl+C     Quit
-`;
+const KEYBOARD_SHORTCUTS = "↑↓ Navigate history  |  Ctrl+C Quit";
 
 interface AppProps {
   apiKey: string;
@@ -25,8 +15,8 @@ interface AppProps {
 export function App({ apiKey, model }: AppProps) {
   return (
     <Box flexDirection="column">
-      <Box marginBottom={1} paddingX={1}>
-        <Text>{colors.header(BANNER)}</Text>
+      <Box borderStyle="bold" borderColor="cyan" paddingX={2} marginBottom={1}>
+        <Text bold color="cyan">{BANNER}</Text>
       </Box>
       <Box paddingX={1} marginBottom={0}>
         <Text>{colors.muted("Model: ")}</Text>
