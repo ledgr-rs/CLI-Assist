@@ -17,7 +17,7 @@
     "url": "https://github.com/anomalyco/assistance.git"
   },
   "keywords": ["ai", "coding", "assistant", "cli", "terminal", "openrouter"],
-  "author": "Your Name <your@email.com>",
+  "author": "Atharva Patil <atharva@example.com>",
   "license": "MIT",
   "dependencies": {
     "chalk": "^5.3.0",
