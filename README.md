@@ -2,7 +2,7 @@
 
 `cli-assist` v2 is a clean-slate Rust rewrite pivoting from the v1 TypeScript/Ink prototype into a lean, single-binary, token-efficient coding agent harness.
 
-> **Legacy v1:** The original TypeScript/Ink OpenRouter CLI is frozen at git tag [`v1-final`](https://github.com/Atharvapatil2005/cli-assist/tree/v1-final).
+> **Legacy v1:** The original TypeScript/Ink OpenRouter CLI is frozen at git tag [`v1-final`](https://github.com/atharva-patill/CLI-Assist/tree/v1-final).
 
 ## Status
 

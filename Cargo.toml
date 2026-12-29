@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/harness-core",
+    "crates/harness-providers",
+    "crates/harness-tools",
+    "crates/harness-engine",
+    "crates/harness-cli",
+]
+
+[workspace.package]
+version = "2.0.0-alpha.1"
+edition = "2024"
+license = "MIT"
+authors = ["Atharva Patil"]
+repository = "https://github.com/atharva-patill/CLI-Assist"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
