@@ -1,4 +1,20 @@
-node_modules/
-dist/
+# Rust / Cargo (keep Cargo.lock committed for binary reproducibility)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local specs & agent scratchpads
+/spec/
+
+# Environment & secrets
 .env
+.env.*
+!.env.example
+
+# OS & editor clutter
 .DS_Store
+**/.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/

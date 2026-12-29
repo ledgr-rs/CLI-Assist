@@ -1,0 +1,14 @@
+[package]
+name = "harness-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Inference provider adapters for cli-assist v2"
+
+[dependencies]
+harness-core = { path = "../harness-core" }
+
+[lints]
+workspace = true
