@@ -121,11 +121,16 @@ mod tests {
 
     #[test]
     fn effective_max_attempts_clamps_zero_to_one() {
-        let mut config = OpenAiCompatConfig::default();
-        config.max_attempts = 0;
-        assert_eq!(config.effective_max_attempts(), 1);
+        let zero_attempts = OpenAiCompatConfig {
+            max_attempts: 0,
+            ..OpenAiCompatConfig::default()
+        };
+        assert_eq!(zero_attempts.effective_max_attempts(), 1);
 
-        config.max_attempts = 4;
-        assert_eq!(config.effective_max_attempts(), 4);
+        let four_attempts = OpenAiCompatConfig {
+            max_attempts: 4,
+            ..OpenAiCompatConfig::default()
+        };
+        assert_eq!(four_attempts.effective_max_attempts(), 4);
     }
 }
