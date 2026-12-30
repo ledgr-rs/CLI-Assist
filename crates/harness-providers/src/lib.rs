@@ -2,6 +2,7 @@
 
 mod config;
 mod sse;
+mod wire;
 
 pub use config::{
     DEFAULT_APP_REFERER, DEFAULT_APP_TITLE, DEFAULT_MAX_ATTEMPTS, OPENROUTER_BASE_URL,
