@@ -8,7 +8,17 @@ repository.workspace = true
 description = "Inference provider adapters for cli-assist v2"
 
 [dependencies]
+futures-core = "0.3.34"
+futures-util = "0.3.34"
 harness-core = { path = "../harness-core" }
+reqwest = { version = "0.13.6", default-features = false, features = ["rustls", "json", "stream"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.1", features = ["time"] }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+futures-util = "0.3.34"
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
