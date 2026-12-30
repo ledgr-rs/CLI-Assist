@@ -23,17 +23,14 @@ pub struct OpenAiCompatProvider {
 
 impl OpenAiCompatProvider {
     pub fn new(config: OpenAiCompatConfig) -> Result<Self, ProviderError> {
-        let client = reqwest::Client::builder()
-            .timeout(config.request_timeout)
-            .build()
-            .map_err(|error| {
-                let raw = format!("failed to build HTTP client: {error}");
-                ProviderError::Request(sanitize_text(
-                    &raw,
-                    config.api_key.as_deref(),
-                    MAX_ERROR_MESSAGE_CHARS,
-                ))
-            })?;
+        let client = reqwest::Client::builder().build().map_err(|error| {
+            let raw = format!("failed to build HTTP client: {error}");
+            ProviderError::Request(sanitize_text(
+                &raw,
+                config.api_key.as_deref(),
+                MAX_ERROR_MESSAGE_CHARS,
+            ))
+        })?;
         Ok(Self { config, client })
     }
 
@@ -46,7 +43,7 @@ impl OpenAiCompatProvider {
         let mut attempt = 1;
 
         loop {
-            match self.send_once(endpoint, body).await {
+            match self.send_once_with_timeout(endpoint, body).await {
                 Ok(response) => {
                     let status = response.status();
                     if status.is_success() {
@@ -79,7 +76,7 @@ impl OpenAiCompatProvider {
                         continue;
                     }
 
-                    let raw = format!("HTTP request failed: {}", error.without_url());
+                    let raw = error.message();
                     let message = sanitize_text(
                         &raw,
                         self.config.api_key.as_deref(),
@@ -88,6 +85,20 @@ impl OpenAiCompatProvider {
                     return Err(ProviderError::Request(message));
                 }
             }
+        }
+    }
+
+    async fn send_once_with_timeout(
+        &self,
+        endpoint: &str,
+        body: &[u8],
+    ) -> Result<reqwest::Response, AttemptError> {
+        match tokio::time::timeout(self.config.request_timeout, self.send_once(endpoint, body))
+            .await
+        {
+            Ok(Ok(response)) => Ok(response),
+            Ok(Err(error)) => Err(AttemptError::Http(error)),
+            Err(_elapsed) => Err(AttemptError::Timeout),
         }
     }
 
@@ -114,6 +125,24 @@ impl OpenAiCompatProvider {
         }
 
         request.send().await
+    }
+}
+
+enum AttemptError {
+    Timeout,
+    Http(reqwest::Error),
+}
+
+impl AttemptError {
+    fn is_builder(&self) -> bool {
+        matches!(self, Self::Http(error) if error.is_builder())
+    }
+
+    fn message(self) -> String {
+        match self {
+            Self::Timeout => "HTTP request timed out before response headers".to_string(),
+            Self::Http(error) => format!("HTTP request failed: {}", error.without_url()),
+        }
     }
 }
 

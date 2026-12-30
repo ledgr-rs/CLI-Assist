@@ -564,6 +564,43 @@ async fn streams_text_and_fragmented_tool_calls_with_usage_before_single_done() 
 }
 
 #[tokio::test]
+async fn request_timeout_does_not_abort_an_active_stream() {
+    let events = [
+        "data: {\"choices\":[{\"delta\":{\"content\":\"a\"}}]}\n\n",
+        "data: {\"choices\":[{\"delta\":{\"content\":\"b\"}}]}\n\n",
+        "data: {\"choices\":[{\"delta\":{\"content\":\"c\"},\"finish_reason\":\"stop\"}]}\n\n",
+        "data: [DONE]\n\n",
+    ];
+    let chunks = events
+        .iter()
+        .map(|event| event.as_bytes().to_vec())
+        .collect();
+    let server =
+        MockServer::start(vec![Reply::sse_chunks(chunks, Duration::from_millis(80))]).await;
+    let mut config = test_config(server.base_url(), None, 1);
+    config.request_timeout = Duration::from_millis(120);
+    let provider = build_provider(config);
+
+    let chunks = timeout(
+        Duration::from_secs(2),
+        collect_stream(&provider, simple_request("hi")),
+    )
+    .await
+    .expect("active stream must not be aborted by pre-response timeout");
+    let chunks = unwrap_chunks(chunks);
+
+    assert_eq!(
+        chunks,
+        vec![
+            StreamChunk::TextDelta("a".to_string()),
+            StreamChunk::TextDelta("b".to_string()),
+            StreamChunk::TextDelta("c".to_string()),
+            StreamChunk::Done(StopReason::EndTurn),
+        ]
+    );
+}
+
+#[tokio::test]
 async fn maps_explicit_finish_reasons_for_stop_tool_calls_length_and_filter() {
     let cases = [
         ("stop", StopReason::EndTurn),
